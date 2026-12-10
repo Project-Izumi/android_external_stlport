@@ -17,6 +17,8 @@
 
 // No rtti support
 #define _STLP_NO_RTTI 1
+// Izumi: current Bionic has no native typeinfo header; RTTI remains disabled.
+#define _STLP_NO_TYPEINFO 1
 
 // C library is in the global namespace.
 #define _STLP_VENDOR_GLOBAL_CSTD 1

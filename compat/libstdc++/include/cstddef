@@ -1,0 +1,9 @@
+// Copyright 2026 Project Izumi
+// SPDX-License-Identifier: Apache-2.0
+// Bionic no longer supplies its old C++98 cstddef wrapper.
+#pragma once
+#include <stddef.h>
+namespace std {
+using ::ptrdiff_t;
+using ::size_t;
+}

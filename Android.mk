@@ -36,11 +36,12 @@ libstlport_src_files := \
 
 libstlport_c_includes := \
 	external/stlport/stlport \
+	external/stlport/compat \
 	bionic \
         bionic/libstdc++/include \
 
-libstlport_cflags := -D_GNU_SOURCE
-libstlport_cppflags := -fuse-cxa-atexit
+libstlport_cflags := -D_GNU_SOURCE -Wno-unused-parameter -Wno-unused-local-typedef -Wno-implicit-fallthrough
+libstlport_cppflags := -fuse-cxa-atexit -std=gnu++98
 
 ##########################################
 include $(CLEAR_VARS)
@@ -53,6 +54,9 @@ LOCAL_SRC_FILES := $(libstlport_src_files)
 LOCAL_SRC_FILES += src/sincos.c
 
 LOCAL_MODULE := libstlport
+# Legacy ABI runtime: do not inject libc++ headers or symbols.
+LOCAL_CXX_STL := none
+LOCAL_SHARED_LIBRARIES := libstdc++
 LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
 
 LOCAL_CFLAGS := $(libstlport_cflags)
@@ -66,6 +70,7 @@ include $(CLEAR_VARS)
 LOCAL_SRC_FILES := $(libstlport_src_files)
 
 LOCAL_MODULE := libstlport_static
+LOCAL_CXX_STL := none
 LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
 
 LOCAL_CFLAGS := $(libstlport_cflags)
